@@ -111,7 +111,5 @@ This repository contains the [manuscripts, supplements and atlas](papers/) and t
 
 <!-- Official marks: https://www.ccnu.edu.cn/xxgk/hdbs.htm | https://admissions.cuhk.edu.cn/page/29 | https://www.gsi.de/en/media-news/mediathek/gsi_corporate_design -->
 <p align="center">
-  <a href="https://www.ccnu.edu.cn/"><img src="assets/logos/ccnu-footer.svg" width="32%" alt="Central China Normal University"></a>
-  <a href="https://www.cuhk.edu.cn/en"><img src="assets/logos/cuhk-shenzhen-footer.svg" width="32%" alt="The Chinese University of Hong Kong, Shenzhen"></a>
-  <a href="https://www.gsi.de/en/start/news"><img src="assets/logos/gsi-footer.svg" width="32%" alt="GSI Helmholtz Centre for Heavy Ion Research"></a>
+  <a href="https://www.ccnu.edu.cn/"><img src="assets/logos/ccnu-footer.svg" width="33.33%" alt="Central China Normal University"></a><a href="https://www.cuhk.edu.cn/en"><img src="assets/logos/cuhk-shenzhen-footer.svg" width="33.33%" alt="The Chinese University of Hong Kong, Shenzhen"></a><a href="https://www.gsi.de/en/start/news"><img src="assets/logos/gsi-footer.svg" width="33.33%" alt="GSI Helmholtz Centre for Heavy Ion Research"></a>
 </p>
