@@ -7,25 +7,21 @@
 
 <p align="center">
   <a href="#manuscripts">Papers · 中英文论文</a> &nbsp;·&nbsp;
-  <a href="#ideal-hydrodynamics">Cross-system transfer</a> &nbsp;·&nbsp;
-  <a href="#viscous-hydrodynamics">Viscous results</a> &nbsp;·&nbsp;
   <a href="#method">Method</a> &nbsp;·&nbsp;
+  <a href="#viscous-hydrodynamics">Viscous results</a> &nbsp;·&nbsp;
+  <a href="#ideal-hydrodynamics">Ideal results</a> &nbsp;·&nbsp;
   <a href="papers/ideal-3p1d/atlas-3d-64k-zh.pdf">3D atlas · 三维图集</a>
 </p>
 
-## How far can we extrapolate from 0–10% U+U collisions?
+Given the positions and weights of the participating nucleons and the beam rapidity, we predict how the quark–gluon plasma expands in each collision. **Our neural operators learn from initial conditions and hydrodynamic equations alone.** They predict the fluid fields at a requested position and time without stepping through the preceding evolution. No simulated flow histories enter training. We use MUSIC simulations for independent tests.
 
-We trained separate physics-informed neural networks (PINNs) for ideal and viscous hydrodynamics. For this test, each network saw **only the 0–10% most central U+U collisions at 193 GeV** during training. Each network learned from 1,536 initial conditions and the hydrodynamic equations alone. **No simulated flow histories entered training.** We froze the weights before comparing predictions with MUSIC.
-
-**Across nuclei, beam energies and centralities.** The ideal-fluid network predicted the evolution of **Au+Au at 62.4 and 200 GeV** and **Pb+Pb at 2.76 TeV** without retraining. Of the 864 test events, **720 were at 10–60% centrality**, so all three conditions differed from training. The mean relative energy-density discrepancy from MUSIC was **about 8.22%** for those 720 events. [Results by centrality](#ideal-hydrodynamics)
-
-**Viscous evolution from central to peripheral U+U.** The viscous network predicted all ten fields in U+U events out to 50–60% centrality. The mean energy-density discrepancy rose from **1.138%** at 0–10% to **2.286%** at 20–30% and **10.603%** at 50–60%. [Flow and stress results](#viscous-hydrodynamics)
+The [viscous study](#viscous-hydrodynamics) follows the coupled evolution of energy density, flow and dissipative stresses. The [ideal study](#ideal-hydrodynamics) tests predictions across collision systems, beam energies and centralities, as well as at new spatial coordinates.
 
 <p align="center">
-  <a href="assets/figures/viscous-centrality.png"><img src="assets/figures/viscous-centrality.png" width="740" alt="Viscous energy-density surfaces in U+U at 6.6 fm/c. Rows show 0–10%, 20–30% and 50–60% centrality. Columns compare MUSIC with the same three trained networks across all rows."></a>
+  <a href="assets/figures/viscous-energy-density.png"><img src="assets/figures/viscous-energy-density.png" width="660" alt="Energy-density surfaces in one central U+U collision. MUSIC and the network show transverse expansion at three successive times. The right column shows their signed difference."></a>
 </p>
 
-**Follow the C1 column down the rows.** The same network trained only on 0–10% events predicts all three U+U collisions at 6.6 fm/c. For comparison, we trained W1 on 0–60% and P1 on 50–60%. The percentages in the figure describe individual events at one time. The averages above cover the full evolution. [Viscous study, Fig. 3](papers/viscous-3p1d/manuscript-en.pdf)
+**Viscous expansion of a central U+U collision at 193 GeV.** The rows show the same event at 2.6, 6.6 and 10.6 fm/c, from top to bottom. The first two columns compare MUSIC with a network trained on central events (C1). Red and blue mark where C1 predicts higher and lower energy densities, respectively. The relative discrepancy over the full volume grows from 0.71% to 1.85% in this event. [Viscous study, Fig. 1](papers/viscous-3p1d/manuscript-en.pdf)
 
 ## Manuscripts
 
@@ -39,57 +35,44 @@ We trained separate physics-informed neural networks (PINNs) for ideal and visco
 <details>
 <summary>中文研究简介</summary>
 
-理想流体模型的训练样本仅有 **1,536 个中心度为 0–10% 的 U+U 事件**（193 GeV）。固定权重后，模型直接预测 Au+Au（62.4 和 200 GeV）及 Pb+Pb（2.76 TeV）在 0–60% 中心度范围内的逐事件三维演化。训练只使用初始条件和流体力学方程，MUSIC 演化结果仅用于检验。
+我们根据参与碰撞的核子在横平面上的位置、权重以及束流快度，预测夸克胶子等离子体的逐事件三维演化。模型严格满足初始条件，仅依靠流体力学方程训练。训练完成后，同一模型可直接给出新事件在指定时空点的流体场，无需逐步推进时间或针对每个事件重新训练。MUSIC 的演化结果仅用于独立检验。
 
-- **同时跨中心度、碰撞体系和能量外推。** 864 个 Au+Au 和 Pb+Pb 测试事件中，有 720 个位于训练范围以外的 10–60% 中心度区间。在这 720 个事件上，能量密度相对 MUSIC 的平均偏差约为 **8.22%**。在全部 864 个事件上，0–10% 训练模型的平均偏差为 **7.276%**，将训练样本分布扩展到 0–60% 后为 **5.529%**。
-- **粘滞流体的跨中心度外推。** 我们也仅用 0–10% 的 U+U 事件训练了粘滞流体模型。固定权重后，在 20–30%、30–40% 和 50–60% 的 U+U 事件上，能量密度平均偏差分别为 **2.286%、4.101% 和 10.603%**。此外，我们还在 Au+Au 和 Pb+Pb 外周碰撞中检验了模型识别大偏差事件的能力。
-
-</details>
-
-## Ideal hydrodynamics
-
-### What happens when the system, energy and centrality all change?
-
-We compared two training ranges at a fixed budget of 1,536 U+U events and 64,000 updates. We evaluated the frozen models on the same Au+Au and Pb+Pb events. Each centrality class contains **144 events**, with 48 each from Au+Au at 200 GeV, Au+Au at 62.4 GeV and Pb+Pb at 2.76 TeV.
-
-**Mean relative energy-density discrepancy from MUSIC**
-
-| Test centrality | Trained on 0–10% U+U | Trained on 0–60% U+U |
-| --- | ---: | ---: |
-| 0–10% | **2.551%** | 3.470% |
-| 10–20% | **3.320%** | 3.961% |
-| 20–30% | **4.369%** | 4.534% |
-| 30–40% | 6.261% | **5.376%** |
-| 40–50% | 9.868% | **6.913%** |
-| 50–60% | 17.284% | **8.921%** |
-| All 864 events | 7.276% | **5.529%** |
-
-Only the first row lies within the 0–10% training range. We calculated **8.22%** by averaging the five equally populated classes from 10–20% through 50–60% in the first model column. [Ideal Supplementary Table 4, p. S6](papers/ideal-3p1d/supplement-en.pdf)
-
-**Training only on central events gave smaller mean discrepancies even at 10–20% and 20–30%.** Broader training helped most at 50–60%, where the mean fell from 17.284% to 8.921%. Across all 864 events, the energy-weighted RMS velocity difference was $0.01807\,c$ for central training and $0.01521\,c$ for broad training.
-
-### How does changing nuclei compare with changing centrality?
-
-At 0–10% centrality, the mean energy-density discrepancy was **2.664%** on new U+U events and ranged from **2.401% to 2.678%** on Au+Au and Pb+Pb. Changing only the centrality class within U+U had a larger effect. It reached **19.995%** at 50–60%. [Ideal study, Figs. 3–4](papers/ideal-3p1d/manuscript-en.pdf)
-
-![Mean energy-density and velocity discrepancies for Au+Au and Pb+Pb, grouped by matched training and test centrality ranges.](assets/figures/ideal-transfer.png)
-
-**Read each column vertically.** Here the training and test centrality ranges match. The left column uses 144 central events, the middle column all 864 events, and the right column 144 peripheral events. [Ideal study, Fig. 4](papers/ideal-3p1d/manuscript-en.pdf)
-
-<details>
-<summary>Compare 24 events across collision systems and centralities at 6.6 fm/c</summary>
-
-![MUSIC, network and difference surfaces for U+U, two Au+Au energies and Pb+Pb, from the most central to the most peripheral bin tested.](assets/figures/ideal-collision-systems.png)
-
-Each group of three rows shows MUSIC, the same network trained on **0–60% U+U**, and the signed difference. Each column spans ten percentage points of centrality. [Ideal study, Fig. 6](papers/ideal-3p1d/manuscript-en.pdf) · [Full 3D atlas](papers/ideal-3p1d/atlas-3d-64k-zh.pdf)
+- **粘滞流体**研究能量密度、流速、剪切应力和体粘滞压的耦合演化。我们比较了不同中心度下各物理量与 MUSIC 的偏差。在 16 个配对的外周 U+U 事件中，仅用外周事件训练的模型局部守恒残差更小，但跨中心度训练的模型在每个事件上预测的末时刻能量密度都更接近 MUSIC。
+- **理想流体**研究模型在不同碰撞体系、能量、中心度和空间分辨率下的预测能力。仅用 193 GeV、0–10% 中心度的 U+U 事件训练，模型就能直接预测不同能量下 Au+Au 和 Pb+Pb 碰撞从中心到外周的演化。在相同的 864 个测试事件上，将 U+U 训练样本的中心度范围从 0–10% 扩展到 0–60% 后，能量密度相对 MUSIC 的平均偏差从 7.28% 降至 5.53%。
 
 </details>
+
+## Method
+
+Each physics-informed neural network (PINN) learns a map from collision geometry to fluid evolution that it can reuse across events. At a point $(x,y,\eta_s)$, the operator encodes the surrounding geometry and predicts the coefficients of a continuous expansion in proper time. Evaluating this expansion at any $0.6 \leq \tau \leq 10.6$ fm/c requires no time stepping or refitting for a new event.
+
+Both models impose the initial conditions exactly. They preserve transverse rotations and reflections, as well as beam interchange combined with rapidity reversal.
+
+| Model | Ideal fluid · 4 fields | Viscous fluid · 10 fields |
+| --- | --- | --- |
+| Independent fields | Energy density and three spatial components of the four-velocity | The same four fields, five independent components of shear stress and the bulk pressure |
+| Training equations | Energy–momentum conservation | Energy–momentum conservation coupled to shear and bulk relaxation equations |
+
+The viscous operator learns two successive corrections to its initial prediction. The first uses the event geometry and predicted history. The second also uses field derivatives. Both corrections retain the continuous time representation.
 
 ## Viscous hydrodynamics
 
-### How far does the central model extrapolate in U+U?
+### How closely do the fields agree with MUSIC?
 
-We tested the viscous operator **C**, trained only at 0–10% centrality, on **288 U+U events at 193 GeV**. Of these, 240 were outside its training range. The mean energy-density discrepancy stayed below 2.3% through the 20–30% class. Shear stress showed larger relative discrepancies in every class.
+**Energy density agrees more closely than shear stress.** We trained on 0–10% U+U collisions at 193 GeV and tested on 48 held-out events in the same class. The values below are mean relative $L^2$ discrepancies from MUSIC. We averaged the discrepancies over 25 post-initial times, three independent fits and the 48 events.
+
+| Energy density | Shear stress | Bulk pressure |
+| ---: | ---: | ---: |
+| 1.14% | 10.20% | 2.11% |
+
+![The x and y components of transverse velocity on a common energy-density surface, with the network minus MUSIC shown at right.](assets/figures/viscous-transverse-flow.png)
+
+**Transverse flow at 6.6 fm/c.** For the central event shown above, the colours give $v_x$ and $v_y$ on the surface where the MUSIC energy density equals 10% of its peak. The difference panels use a narrower scale of $\pm 0.02\,c$. [Viscous study, Fig. 2](papers/viscous-3p1d/manuscript-en.pdf)
+
+We also applied the same model, trained only on 0–10% U+U events, to five more centrality classes without retraining. The mean energy-density discrepancy was 2.29% at 20–30% and rose to 10.60% at 50–60%.
+
+<details>
+<summary>Compare the viscous fields across six U+U centrality classes</summary>
 
 | Test centrality | Energy density | Velocity ($c$) | Shear stress | Bulk pressure |
 | --- | ---: | ---: | ---: | ---: |
@@ -102,18 +85,11 @@ We tested the viscous operator **C**, trained only at 0–10% centrality, on **2
 
 Each row covers 48 test events. Percentages are relative $L^2$ discrepancies from MUSIC. Velocity is the energy-weighted root-mean-square difference in three-velocity. [Viscous Supplementary Table 4, p. S6](papers/viscous-3p1d/supplement-en.pdf)
 
-<details>
-<summary>Follow a central U+U event from 2.6 to 10.6 fm/c</summary>
-
 <p align="center">
-  <a href="assets/figures/viscous-energy-density.png"><img src="assets/figures/viscous-energy-density.png" width="660" alt="Energy-density surfaces in one central U+U collision. MUSIC and the network show transverse expansion at three successive times. The right column shows their signed difference."></a>
+  <a href="assets/figures/viscous-centrality.png"><img src="assets/figures/viscous-centrality.png" width="740" alt="Viscous energy-density surfaces in U+U at 6.6 fm/c. Rows show 0–10%, 20–30% and 50–60% centrality. Columns compare MUSIC with the same three trained networks across all rows."></a>
 </p>
 
-**Viscous expansion of a central U+U collision at 193 GeV.** The rows show the same event at 2.6, 6.6 and 10.6 fm/c, from top to bottom. The first two columns compare MUSIC with the first fit of C (C1). Red and blue mark where C1 predicts higher and lower energy densities, respectively. The relative discrepancy over the full volume grows from 0.71% to 1.85% in this event. [Viscous study, Fig. 1](papers/viscous-3p1d/manuscript-en.pdf)
-
-![The x and y components of transverse velocity on a common energy-density surface, with the network minus MUSIC shown at right.](assets/figures/viscous-transverse-flow.png)
-
-**Transverse flow at 6.6 fm/c.** For the central event shown above, the colours give $v_x$ and $v_y$ on the surface where the MUSIC energy density equals 10% of its peak. The difference panels use a narrower scale of $\pm 0.02\,c$. [Viscous study, Fig. 2](papers/viscous-3p1d/manuscript-en.pdf)
+**Three U+U events at 6.6 fm/c.** The first column shows MUSIC. Each of the other columns follows one network across the three events. C1, W1 and P1 were trained on 0–10%, 0–60% and 50–60% U+U collisions, respectively. The percentages in the figure refer to individual events at this time. [Viscous study, Fig. 3](papers/viscous-3p1d/manuscript-en.pdf)
 
 </details>
 
@@ -132,24 +108,55 @@ The table reports paired comparisons on the standard grid. A local residual meas
 
 **A single peripheral event on a finer grid.** The panels compare MUSIC with the first fits trained on 0–60% (W1) and 50–60% (P1) centrality at a transverse resolution of $225 \times 225$ cells. The two rightmost columns show each prediction minus MUSIC. [Viscous study, Fig. 6](papers/viscous-3p1d/manuscript-en.pdf)
 
-## Method
+## Ideal hydrodynamics
 
-For each event we supply the transverse positions and weights of the participating nucleons and the beam rapidity. The ideal operator receives no nuclear species or centrality labels. At a point $(x,y,\eta_s)$, the operator encodes the surrounding geometry and predicts the coefficients of a continuous expansion in proper time. Evaluating this expansion at any $0.6 \leq \tau \leq 10.6$ fm/c requires no time stepping or refitting for a new event.
+### Can a network trained on uranium collisions predict gold and lead collisions?
 
-Both models impose the initial conditions exactly. They preserve transverse rotations and reflections, as well as beam interchange combined with rapidity reversal.
+We trained on U+U at 193 GeV and froze the network weights before testing on Au+Au at 62.4 and 200 GeV and Pb+Pb at 2.76 TeV. For the models trained across 0–60% centrality, the mean relative $L^2$ discrepancy in energy density was **5.53%** across **864 events**. The energy-weighted root-mean-square difference in three-velocity was $0.0152\,c$.
 
-| Model | Ideal fluid · 4 fields | Viscous fluid · 10 fields |
-| --- | --- | --- |
-| Independent fields | Energy density and three spatial components of the four-velocity | The same four fields, five independent components of shear stress and the bulk pressure |
-| Training equations | Energy–momentum conservation | Energy–momentum conservation coupled to shear and bulk relaxation equations |
+![Energy-density and velocity discrepancies by collision system for three matched training and test centrality ranges.](assets/figures/ideal-transfer.png)
 
-The viscous operator learns two successive corrections to its initial prediction. The first uses the event geometry and predicted history. The second also uses field derivatives. Both corrections retain the continuous time representation.
+**Transfer across nuclei and beam energies.** Each column matches the training and test centrality ranges. The middle column covers all 864 events. The outer columns cover the central and peripheral subsets. [Ideal study, Fig. 4](papers/ideal-3p1d/manuscript-en.pdf)
+
+A network trained **only on 0–10% U+U collisions** also predicted all 864 Au+Au and Pb+Pb events without retraining. For the 720 events at 10–60% centrality, the network had to extrapolate across centrality, nuclear species and beam energy simultaneously.
+
+<details>
+<summary>Compare training on 0–10% and 0–60% U+U using the same 864 test events</summary>
+
+Both training sets contained 1,536 U+U events. Each test class combines 48 events from each of the three Au+Au and Pb+Pb collision conditions. The table gives mean relative energy-density discrepancies from MUSIC.
+
+| Test centrality | Trained on 0–10% U+U | Trained on 0–60% U+U |
+| --- | ---: | ---: |
+| 0–10% | **2.551%** | 3.470% |
+| 10–20% | **3.320%** | 3.961% |
+| 20–30% | **4.369%** | 4.534% |
+| 30–40% | 6.261% | **5.376%** |
+| 40–50% | 9.868% | **6.913%** |
+| 50–60% | 17.284% | **8.921%** |
+| All 864 events | 7.276% | **5.529%** |
+
+The 0–10% model gave smaller mean discrepancies through 20–30% centrality. Broader training helped most at 50–60%. For the model trained only on 0–10% events, the mean discrepancy across the 720 events outside its training centrality range was about 8.22%. We calculated this by averaging the five equally populated classes from 10–20% to 50–60% in the first model column. [Ideal Supplementary Table 4, p. S6](papers/ideal-3p1d/supplement-en.pdf)
+
+</details>
+
+<details>
+<summary>Compare 24 events across collision systems and centralities at 6.6 fm/c</summary>
+
+![MUSIC, network and difference surfaces for U+U, two Au+Au energies and Pb+Pb, from the most central to the most peripheral bin tested.](assets/figures/ideal-collision-systems.png)
+
+Each group of three rows shows MUSIC, the same network trained on 0–60% U+U, and the signed difference. Each column spans ten percentage points of centrality. [Ideal study, Fig. 6](papers/ideal-3p1d/manuscript-en.pdf) · [Full 3D atlas](papers/ideal-3p1d/atlas-3d-64k-zh.pdf)
+
+</details>
+
+### Can the same network predict fields on a finer grid?
+
+We queried the model trained on 0–60% U+U events at three transverse resolutions, $75 \times 75$, $150 \times 150$ and $225 \times 225$. The network evaluated each coordinate directly from the participating nucleons, without interpolating a coarse prediction.
+
+On the finest grid, we compared 44,104 new points per rapidity layer with the 5,625 points shared with the coarse grid, all within the same transverse region. Across 24 U+U events, the mean energy-density discrepancy from the fine-grid MUSIC solution was **6.4678% at the new points** and **6.4680% at the shared points**. [Ideal study, Fig. 5 and accompanying text](papers/ideal-3p1d/manuscript-en.pdf)
 
 ## Scope and availability
 
-We compare fields with MUSIC under a fixed initial-condition prescription. Energy-density discrepancies are relative $L^2$ norms over the full three-dimensional comparison grid. For evolution averages we score each prediction separately, then average over 25 post-initial times, three independent fits and the test events. The initial frame is excluded. A single prediction uses one fit.
-
-The full Au+Au and Pb+Pb comparison across six centrality classes is for **ideal hydrodynamics**. In the viscous study, we varied beam rapidity at fixed Au+Au geometry and tested whether energy imbalance could identify large prediction errors in peripheral Au+Au and Pb+Pb events. [Viscous study, Tables 3–4](papers/viscous-3p1d/manuscript-en.pdf) · [Viscous Supplementary Table 8](papers/viscous-3p1d/supplement-en.pdf)
+We compare fluid fields with MUSIC under a fixed initial-condition prescription. The ideal study covers six centrality classes in all four collision conditions. The viscous study reports the full six-class comparison for U+U, with separate tests of beam rapidity in Au+Au and of peripheral event ranking in Au+Au and Pb+Pb. [Viscous study, Tables 3–4](papers/viscous-3p1d/manuscript-en.pdf)
 
 This repository contains the [manuscripts, supplements and atlas](papers/) and the [figures shown above](assets/figures/). It does not include training or inference code, model checkpoints or simulation datasets.
 
