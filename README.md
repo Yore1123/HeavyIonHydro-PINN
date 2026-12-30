@@ -110,30 +110,8 @@ This repository contains the [manuscripts, supplements and atlas](papers/) and t
 ---
 
 <!-- Official marks: https://www.ccnu.edu.cn/xxgk/hdbs.htm | https://admissions.cuhk.edu.cn/page/29 | https://www.gsi.de/en/media-news/mediathek/gsi_corporate_design -->
-<table align="center">
-  <tr>
-    <td align="center" valign="middle" width="33%">
-      <a href="https://www.ccnu.edu.cn/"><img src="assets/logos/ccnu.png" width="96" alt="华中师范大学校徽"></a>
-    </td>
-    <td align="center" valign="middle" width="34%">
-      <a href="https://www.cuhk.edu.cn/en"><img src="assets/logos/cuhk-shenzhen.png" width="96" alt="香港中文大学（深圳）校徽"></a>
-    </td>
-    <td align="center" valign="middle" width="33%">
-      <a href="https://www.gsi.de/en/start/news"><img src="assets/logos/gsi.png" width="136" alt="德国亥姆霍兹重离子研究中心 GSI 标志"></a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" valign="top">
-      <strong>华中师范大学</strong><br>
-      <a href="https://www.ccnu.edu.cn/">Central China Normal University</a>
-    </td>
-    <td align="center" valign="top">
-      <strong>香港中文大学（深圳）</strong><br>
-      <a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a>
-    </td>
-    <td align="center" valign="top">
-      <strong>德国亥姆霍兹重离子研究中心</strong><br>
-      <a href="https://www.gsi.de/en/start/news">GSI Helmholtz Centre for Heavy Ion Research</a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://www.ccnu.edu.cn/"><img src="assets/logos/ccnu-footer.svg" width="32%" alt="Central China Normal University"></a>
+  <a href="https://www.cuhk.edu.cn/en"><img src="assets/logos/cuhk-shenzhen-footer.svg" width="32%" alt="The Chinese University of Hong Kong, Shenzhen"></a>
+  <a href="https://www.gsi.de/en/start/news"><img src="assets/logos/gsi-footer.svg" width="32%" alt="GSI Helmholtz Centre for Heavy Ion Research"></a>
+</p>
